@@ -46,7 +46,9 @@ message RevokeCertificatesRequest {
   string revocation_reason_code = 2;
 }
 
-message RevokeCertificatesResponse {}
+message RevokeCertificatesResponse {
+  repeated string work_item_ids = 1;
+}
 
 message RevokeCertificateBySerialRequest {
   string certificate_serial_number = 1; // base 10 string of big int
@@ -62,7 +64,9 @@ message RevokeCertificateBySerialRequest {
   optional string key_id = 7 [(buf.validate.field).string.uuid = true]; // instead of hash lookup
 }
 
-message RevokeCertificateBySerialResponse {}
+message RevokeCertificateBySerialResponse {
+  optional string work_item_id = 1;
+}
 
 service CertificateService {
   rpc GetCertificate(GetCertificateRequest) returns (GetCertificateResponse) {
