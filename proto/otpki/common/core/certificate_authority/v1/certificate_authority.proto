@@ -142,6 +142,10 @@ message CertificateAuthority {
   // do not transition end entity into GENERATED state, do not
   // reduce from its counter
   bool leave_end_entity_unfinished = 403;
+  // Reject enrollment keys previously certified by this CA. Requires persisted certificates.
+  bool reject_key_reuse = 404;
+  // Only the same end entity may reuse a public key certified by this CA.
+  bool enforce_unique_public_keys = 405;
 
   // require approvals for any operations involving enrollment or in any way editing an end entity, which
   // includes changing the status as a precursor for certificate renewal. the certificate profile takes
