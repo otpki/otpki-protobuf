@@ -8,6 +8,8 @@ import "openapiv3/annotations.proto";
 import "otpki/common/api/v1/native_type.proto";
 
 enum KeyType {
+  reserved 4001, 4002;
+
   KEY_TYPE_UNSPECIFIED = 0;
 
   // Supported RSA Keys
@@ -137,10 +139,6 @@ enum KeyType {
   KEY_TYPE_ED448 = 3001;
 
   // PQC Keys
-  // EdDilithium
-  KEY_TYPE_EDDILITHIUM_2 = 4001;
-  KEY_TYPE_EDDILITHIUM_3 = 4002;
-
   // Dilithium
   KEY_TYPE_DILITHIUM_2 = 4003;
   KEY_TYPE_DILITHIUM_3 = 4004;
