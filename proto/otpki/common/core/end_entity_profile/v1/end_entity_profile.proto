@@ -63,12 +63,12 @@ message EndEntityProfile {
   ]; // if > 0, a NEW end entity that has not enrolled within this duration since it was last edited is set to GENERATED and can no longer enroll
   bool use_email = 321; // EE creation allows email to be specified
   bool email_required = 322; // EE creation requires email to be specified
-  bool email_domain_modifiable = 323; // false == EE creation does not allow domain (@example.com) to be specified
+  bool email_domain_modifiable = 323; // false enforces email_domain when a domain is configured
   string email_domain = 324 [(buf.validate.field).cel = {
     id: "email_domain.isHostname"
     message: "value must be a valid hostname"
     expression: "this == '' || this.isHostname()" // allow empty hostname
-  }]; // if use_email == true and domain == "", it must be modifiable
+  }]; // empty allows any email domain
 
   bool use_key_recoverable = 331; // EE creation allows the key_recoverable flag to be specified
   bool key_recoverable = 332; // default key_recoverable value for new end entities

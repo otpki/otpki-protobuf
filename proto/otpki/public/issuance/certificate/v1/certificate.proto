@@ -60,8 +60,10 @@ message RevokeCertificateBySerialRequest {
     required: true
     string: {uuid: true}
   }];
-  string issuer_key_hash = 6; // public key SHA1 hex encoded
-  optional string key_id = 7 [(buf.validate.field).string.uuid = true]; // instead of hash lookup
+  // Required when key_id is omitted. Public key SHA-1 hash, hex encoded.
+  string issuer_key_hash = 6;
+  // Required when issuer_key_hash is omitted.
+  optional string key_id = 7 [(buf.validate.field).string.uuid = true];
 }
 
 message RevokeCertificateBySerialResponse {
